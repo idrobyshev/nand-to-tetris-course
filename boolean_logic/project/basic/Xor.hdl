@@ -1,0 +1,18 @@
+CHIP Xor {
+    IN a, b;
+    OUT out;
+
+    PARTS:
+    Not(in=a, out=notA);
+    Not(in=b, out=notB);
+    
+    // AND(a, NOT(b))
+    And(a=a, b=notB, out=aAndNotB);
+    
+    // AND(NOT(a), b)
+    And(a=notA, b=b, out=notAAndB);
+    
+    Or(a=aAndNotB, b=notAAndB, out=out);
+}
+
+

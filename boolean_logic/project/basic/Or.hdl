@@ -1,0 +1,11 @@
+CHIP Or {
+    IN a, b;
+    OUT out;
+
+    PARTS:
+    
+    Nand(a=a, b=a, out=notA);      // notA = NOT(a)
+    Nand(a=b, b=b, out=notB);      // notB = NOT(b)
+    
+    Nand(a=notA, b=notB, out=out);
+}

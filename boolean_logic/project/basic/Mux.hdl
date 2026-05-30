@@ -1,0 +1,13 @@
+CHIP Mux {
+    IN a, b, sel;
+    OUT out;
+
+    PARTS:
+    // out = (a AND NOT(sel)) OR (b AND sel)
+    Not(in=sel , out=notSel);
+    
+    And(a=a , b=notSel , out=leftPart);
+    And(a=b , b=sel , out=rightPart);
+
+    Or(a=leftPart , b=rightPart , out=out );
+}
